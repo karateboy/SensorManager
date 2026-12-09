@@ -230,6 +230,8 @@ class ExcelUtility @Inject()
         prepareTemplate("decayReportPT.xlsx")
       case "宜蘭縣"=>
         prepareTemplate("decayReportYL.xlsx")
+      case "花蓮縣"=>
+        prepareTemplate("decayReportHL.xlsx")
     }
 
     def fillSheet(sheet: Sheet,
@@ -433,6 +435,10 @@ class ExcelUtility @Inject()
         fillSheet(wb.getSheetAt(2), Seq(thisMonthRecord.head, thisMonthRecord(8), thisMonthRecord(6), thisMonthRecord(9)) , 1.month)
       case "宜蘭縣"=>
         // 宜蘭站, "Y0LO01", "Y1LO01", "Y0KM01", "Y1KM01"
+        fillSheet(wb.getSheetAt(0), thisMonthRecord.take(3), 1.month)
+        fillSheet(wb.getSheetAt(2), thisMonthRecord.take(1) ++ thisMonthRecord.slice(3, 5), 1.month)
+      case "花蓮縣"=>
+        // 宜蘭站, "H0LO01", "H1LO01", "H0KM01", "H1KM01"
         fillSheet(wb.getSheetAt(0), thisMonthRecord.take(3), 1.month)
         fillSheet(wb.getSheetAt(2), thisMonthRecord.take(1) ++ thisMonthRecord.slice(3, 5), 1.month)
     }

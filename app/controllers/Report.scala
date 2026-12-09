@@ -412,6 +412,14 @@ class Report @Inject()(monitorTypeOp: MonitorTypeOp, recordOp: RecordOp, query: 
           }
           val sensorGroupFuture = Seq("Y0LO01", "Y1LO01", "Y0KM01", "Y1KM01") map monitorGroupOp.get
           sensorGroupFuture.+:(epaGroupFuture)
+
+        case "花蓮縣" =>
+          val epaGroupFuture = Future {
+            MonitorGroup("花蓮站", Seq("epa63"))
+          }
+          val sensorGroupFuture = Seq("H0LO01", "H1LO01", "H0KM01", "H1KM01") map monitorGroupOp.get
+          sensorGroupFuture.+:(epaGroupFuture)
+
       })
 
     val thisMonthReportFuture: Future[
@@ -444,6 +452,13 @@ class Report @Inject()(monitorTypeOp: MonitorTypeOp, recordOp: RecordOp, query: 
                 MonitorGroup("宜蘭站", Seq("epa65"))
               }
               val sensorGroupFuture = Seq("Y0AL99", "Y1AL99") map monitorGroupOp.get
+              sensorGroupFuture.+:(epaGroupFuture)
+
+            case "花蓮縣" =>
+              val epaGroupFuture = Future {
+                MonitorGroup("花蓮站", Seq("epa63"))
+              }
+              val sensorGroupFuture = Seq("H0AL99", "H1AL99") map monitorGroupOp.get
               sensorGroupFuture.+:(epaGroupFuture)
           }
         }

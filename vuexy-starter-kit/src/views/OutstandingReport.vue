@@ -137,6 +137,10 @@ export default Vue.extend({
           txt: '宜蘭',
           value: '宜蘭縣',
         },
+        {
+          txt: '花蓮',
+          value: '花蓮縣',
+        },
       ],
       form: {
         date,
@@ -164,6 +168,9 @@ export default Vue.extend({
                 break;
               case '宜蘭縣':
                 prefix = 'Y';
+                break;
+              case '花蓮縣':
+                prefix = 'H';
                 break;
             }
 
@@ -198,7 +205,7 @@ export default Vue.extend({
         const ret: Array<QuartileReport> = res.data;
 
         if (ret.length == 0) {
-          await this.$bvModal
+          this.$bvModal
             .msgBoxOk('無感測器資料, 請確認是否已經匯入', {
               title: '確認',
               size: 'sm',
@@ -207,9 +214,6 @@ export default Vue.extend({
               headerClass: 'p-2 border-bottom-0',
               footerClass: 'p-2 border-top-0',
               centered: true,
-            })
-            .catch(err => {
-              // An error occurred
             });
           return;
         }

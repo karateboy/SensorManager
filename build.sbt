@@ -1,6 +1,6 @@
 name := """SensorManager"""
 
-version := "2.5.10"
+version := "2.5.11"
 
 lazy val root = (project in file(".")).enablePlugins(PlayScala, LauncherJarPlugin)
 

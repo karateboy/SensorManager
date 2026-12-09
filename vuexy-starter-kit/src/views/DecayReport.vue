@@ -93,6 +93,10 @@ export default Vue.extend({
           txt: '宜蘭',
           value: '宜蘭縣',
         },
+        {
+          txt: '花蓮',
+          value: '花蓮縣',
+        },
       ],
       form: {
         date,
