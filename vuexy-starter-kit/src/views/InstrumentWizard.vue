@@ -150,6 +150,11 @@
             :param-str="form.param"
             @param-changed="onParamChange"
           />
+          <epa-mqtt-config-page
+              v-else-if="isEpaMqtt"
+              :param-str="form.param"
+              @param-changed="onParamChange"
+          />
           <adam-6066-config-page
             v-else-if="isAdam6066"
             :param-str="form.param"
@@ -191,6 +196,7 @@ import TapiConfigPage from './TapiConfigPage.vue';
 import Adam6017ConfigPage from './Adam6017ConfigPage.vue';
 import MqttConfigPage from './MqttConfigPage.vue';
 import Mqtt2ConfigPage from './Mqtt2ConfigPage';
+import EpaMqttConfigPage from '@/views/EpaMqttConfigPage.vue';
 import Adam6066ConfigPage from './Adam6066ConfigPage.vue';
 import ThetaConfigPage from './ThetaConfigPage.vue';
 
@@ -204,6 +210,7 @@ export default {
     Adam6017ConfigPage,
     MqttConfigPage,
     Mqtt2ConfigPage,
+    EpaMqttConfigPage,
     Adam6066ConfigPage,
     ThetaConfigPage,
   },
@@ -260,6 +267,9 @@ export default {
     },
     isMqtt2() {
       return this.form.instType === 'mqtt_client2';
+    },
+    isEpaMqtt() {
+      return this.form.instType === 'epa_mqtt_client';
     },
     isAdam6066() {
       return this.form.instType === 'adam6066';

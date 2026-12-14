@@ -39,6 +39,7 @@ class Module extends AbstractModule with AkkaGuiceSupport {
     bindActorFactory[VerewaF701Collector, VerewaF701Collector.Factory]
     bindActorFactory[ThetaCollector, ThetaCollector.Factory]
     bindActor[OpenDataReceiver]("openDataReceiver")
+	bindActorFactory[EpaMqttCollector2, EpaMqttCollector2.Factory]
     //bindActor[SensorDataImporter]("sensorDataImporter")
     //bind(classOf[ForwardManager])
     // Use the system clock as the default implementation of Clock

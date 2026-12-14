@@ -183,6 +183,7 @@
                   <b-th>基隆</b-th>
                   <b-th>宜蘭</b-th>
                   <b-th>屏東</b-th>
+                  <b-th>花蓮</b-th>
                   <b-th>其他</b-th>
                 </b-tr>
               </b-thead>
@@ -192,6 +193,7 @@
                   <b-td>{{ `${group.count.kl}/${group.totalCount.kl}` }} </b-td>
                   <b-td>{{ `${group.count.yl}/${group.totalCount.yl}` }} </b-td>
                   <b-td>{{ `${group.count.pt}/${group.totalCount.pt}` }}</b-td>
+                  <b-td>{{ `${group.count.hl}/${group.totalCount.hl}` }}</b-td>
                   <b-td>{{
                     `${group.count.rest}/${group.totalCount.rest}`
                   }}</b-td>
@@ -201,6 +203,7 @@
                   <b-td>{{ group.constant.kl }} </b-td>
                   <b-td>{{ group.constant.yl }} </b-td>
                   <b-td>{{ group.constant.pt }}</b-td>
+                  <b-td>{{ group.constant.hl }}</b-td>
                   <b-td>{{ group.constant.rest }}</b-td>
                 </b-tr>
                 <b-tr>
@@ -208,6 +211,7 @@
                   <b-td>{{ group.disconnected.kl }} </b-td>
                   <b-td>{{ group.disconnected.yl }} </b-td>
                   <b-td>{{ group.disconnected.pt }}</b-td>
+                  <b-td>{{ group.disconnected.hl }}</b-td>
                   <b-td>{{ group.disconnected.rest }}</b-td>
                 </b-tr>
                 <b-tr>
@@ -215,6 +219,7 @@
                   <b-td>{{ group.powerError.kl }} </b-td>
                   <b-td>{{ group.powerError.yl }} </b-td>
                   <b-td>{{ group.powerError.pt }}</b-td>
+                  <b-td>{{ group.powerError.hl }}</b-td>
                   <b-td>{{ group.powerError.rest }}</b-td>
                 </b-tr>
               </b-tbody>
@@ -279,13 +284,13 @@ export default Vue.extend({
         value: 'sensor',
       },
       {
-        txt: '環保署',
+        txt: '環境部',
         value: 'EPA',
       },
     ];
     const sensorStatusParam = {
       pm25Threshold: '',
-      county: '基隆市',
+      county: '花蓮縣',
       district: '',
       sensorType: '',
     };
@@ -352,6 +357,8 @@ export default Vue.extend({
           return { lat: 24.699449555878495, lng: 121.73719578861895 };
         case '屏東縣':
           return { lat: 22.55311029065028, lng: 120.55724117206266 };
+        case '花蓮縣':
+          return { lat: 24.002435, lng: 121.579745 };
       }
 
       return { lat: 25.127594828422044, lng: 121.7399713796935 };

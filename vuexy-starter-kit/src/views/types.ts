@@ -82,6 +82,10 @@ export const countyFilters = [
     value: '宜蘭縣',
   },
   {
+    txt: '花蓮',
+    value: '花蓮縣',
+  },
+  {
     txt: '其他',
     value: '其他',
   },

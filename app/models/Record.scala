@@ -34,7 +34,7 @@ case class MonitorRecord(time: Date, mtDataList: Seq[MtRecord], _id: String, var
 
 case class MtRecord(mtName: String, value: Double, status: String)
 
-case class CountByCounty(kl: Int, pt: Int, yl: Int, rest: Int)
+case class CountByCounty(kl: Int, pt: Int, yl: Int, hl:Int, rest: Int)
 
 case class GroupSummary(name: String, totalCount: CountByCounty,
                         count: CountByCounty,
@@ -546,7 +546,7 @@ class RecordOp @Inject()(mongoDB: MongoDB,
       val groupSummaryList =
         for (group <- groupList) yield {
           def getCountGroupByCounty(ids: Set[String]) = {
-            var (kl, pt, yl, rest) = (0, 0, 0, 0)
+            var (kl, pt, yl, hl, rest) = (0, 0, 0, 0, 0)
             ids.foreach(id => {
               val m = monitorOp.map(id)
               for {enabled <- m.enabled if enabled
@@ -560,12 +560,14 @@ class RecordOp @Inject()(mongoDB: MongoDB,
                     pt = pt + 1
                   case "宜蘭縣" =>
                     yl = yl + 1
+                  case "花蓮縣" =>
+                    hl = hl + 1
                   case _ =>
                     rest = rest + 1
                 }
               }
             })
-            CountByCounty(kl = kl, pt = pt, yl = yl, rest = rest)
+            CountByCounty(kl = kl, pt = pt, yl = yl, hl=hl, rest = rest)
           }
 
           val groupMonitorCount =

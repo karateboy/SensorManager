@@ -287,6 +287,9 @@ export default Vue.extend({
               case '宜蘭縣':
                 prefix = 'Y';
                 break;
+              case '花蓮縣':
+                prefix = 'H';
+                break;
             }
 
             return value._id.startsWith(prefix);

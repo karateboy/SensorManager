@@ -223,6 +223,10 @@ export default Vue.extend({
         txt: '宜蘭',
         value: '宜蘭縣',
       },
+      {
+        txt: '花蓮',
+        value: '花蓮縣',
+      },
     ];
     return {
       dataTypes: [
@@ -269,6 +273,9 @@ export default Vue.extend({
                 break;
               case '宜蘭縣':
                 prefix = 'Y';
+                break;
+              case '花蓮縣':
+                prefix = 'H';
                 break;
             }
 
