@@ -151,9 +151,9 @@
             @param-changed="onParamChange"
           />
           <epa-mqtt-config-page
-              v-else-if="isEpaMqtt"
-              :param-str="form.param"
-              @param-changed="onParamChange"
+            v-else-if="isEpaMqtt"
+            :param-str="form.param"
+            @param-changed="onParamChange"
           />
           <adam-6066-config-page
             v-else-if="isAdam6066"

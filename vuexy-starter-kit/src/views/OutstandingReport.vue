@@ -205,16 +205,15 @@ export default Vue.extend({
         const ret: Array<QuartileReport> = res.data;
 
         if (ret.length == 0) {
-          this.$bvModal
-            .msgBoxOk('無感測器資料, 請確認是否已經匯入', {
-              title: '確認',
-              size: 'sm',
-              buttonSize: 'sm',
-              okVariant: 'success',
-              headerClass: 'p-2 border-bottom-0',
-              footerClass: 'p-2 border-top-0',
-              centered: true,
-            });
+          this.$bvModal.msgBoxOk('無感測器資料, 請確認是否已經匯入', {
+            title: '確認',
+            size: 'sm',
+            buttonSize: 'sm',
+            okVariant: 'success',
+            headerClass: 'p-2 border-bottom-0',
+            footerClass: 'p-2 border-top-0',
+            centered: true,
+          });
           return;
         }
 

@@ -147,8 +147,7 @@ export default {
       return this.sideImg;
     },
   },
-  mounted() {
-  },
+  mounted() {},
   methods: {
     ...mapMutations(['setLogin']),
     ...mapMutations('user', ['setUserInfo']),

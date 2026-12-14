@@ -58,12 +58,7 @@
             >
               上傳
             </b-button>
-            <b-button
-              variant="primary"
-              @click="download"
-              >
-              下載範本
-            </b-button>
+            <b-button variant="primary" @click="download"> 下載範本 </b-button>
           </b-col>
         </b-row>
       </b-form>
@@ -147,9 +142,9 @@ export default Vue.extend({
     },
     async download() {
       const baseUrl =
-          process.env.NODE_ENV === 'development' ? 'http://localhost:9000/' : '';
+        process.env.NODE_ENV === 'development' ? 'http://localhost:9000/' : '';
       let url = '';
-      if(this.fileType === 'sensor') {
+      if (this.fileType === 'sensor') {
         url = `${baseUrl}static/sensor.csv`;
       } else if (this.fileType === 'sensorRaw') {
         url = `${baseUrl}static/sensorRaw.csv`;
